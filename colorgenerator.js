@@ -1,23 +1,21 @@
 class ColorGenerator {
 
     rgbCreator() {
-        let r = Math.floor(Math.random() * 100);
-        let g = Math.floor(Math.random() * 100);
-        let b = Math.floor(Math.random() * 100); 
+        let r = Math.floor(Math.random() * 255);
+        let g = Math.floor(Math.random() * 255);
+        let b = Math.floor(Math.random() * 255); 
 
-        let stringRep = r.toString() + g.toString() + b.toString(); 
-        let result = Number.parseInt(stringRep); 
+        //Lines 9-10 turn the randomized RGB values into Number representation.
+        /*let stringRep = r.toString() + g.toString() + b.toString(); 
+        let result = Number.parseInt(stringRep);*/ 
 
-        console.log(result);
+        //Lines 13-14 can be used to display randomized RGB value onto Webpage
+        /*const display = document.getElementById("colorDisplay");
+        display.textContent = result;*/ 
 
-        return result;
+        document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
     }
 }  
 
-function pressedButton() {
-    
-}
-
 let color = new ColorGenerator(); 
-color.rgbCreator(); 
-setInterval(color.rgbCreator(), 1000);
+document.getElementById("colorSwitch").addEventListener("click", () => color.rgbCreator());
